@@ -20,6 +20,11 @@ public:
 
     void playMove(long long startingBit, long long destinationBit)
     {
+        for(long long p : this->pieces) {
+            if(p & startingBit != 0) {
+                p = (p ^ startingBit) | destinationBit;
+            }
+        }
         this->turn = !this->turn;
     }
 
