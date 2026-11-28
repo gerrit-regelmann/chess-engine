@@ -3,18 +3,29 @@
 class Chessboard
 {
 public:
-    long long transformToBit(std::string moveString)
+    long long transformFieldToBit(std::string fieldString)
     {
         return 0;
     }
 
-    bool isMoveLegal(long long move)
+    bool isSelectedFieldLegal(long long fieldBit)
     {
         return false;
     }
 
-    void playMove(long long move)
+    bool isSelectedFieldLegal(long long startingBit, long long destinationBit)
     {
+        return false;
+    }
+
+    void playMove(long long startingBit, long long destinationBit)
+    {
+        this->turn = !this->turn;
+    }
+
+    bool whiteToMove()
+    {
+        return this->turn;
     }
 
     std::string toString()
@@ -69,6 +80,9 @@ private:
     long long whiteBishops = 0b00000000'00000000'00000000'00000000'00000000'00000000'00000000'00100100;
     long long whiteQueen = 0b00000000'00000000'00000000'00000000'00000000'00000000'00000000'00010000;
     long long whiteKing = 0b00000000'00000000'00000000'00000000'00000000'00000000'00000000'00001000;
+
+    long long pieces[12] = {blackPawns, blackRooks, blackKights, blackBishops, blackQueen, blackKing,
+                            whitePawns, whiteRooks, whiteKights, whiteBishops, whiteQueen, whiteKing};
 
     bool turn;
 };
